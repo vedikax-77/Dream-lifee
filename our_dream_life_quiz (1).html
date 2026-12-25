@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6eee8">
+<title>Our Dream Life ✨</title>
+<style>
+:root{--ink:#51434a;--muted:#88777d;--rose:#c98f9b;--rose2:#efd5d5;--cream:#fffaf6;--line:#eadbd6;--gold:#c6a477}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#f8efea,#f5e8e8 55%,#f8f1e8);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:24px 16px 48px}.shell{background:rgba(255,250,246,.92);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #8e69751c}
+.kicker{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b17f89;text-align:center}
+h1,h2{font-weight:400;text-align:center;margin:12px 0}h1{font-size:clamp(38px,9vw,62px);line-height:1.02}h2{font-size:clamp(27px,6vw,38px)}
+p{line-height:1.65;color:var(--muted);text-align:center;font:15px/1.7 system-ui,sans-serif}
+.flourish{text-align:center;color:var(--gold);font-size:23px;margin:16px}
+button{font:600 14px system-ui,sans-serif;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:.2s}
+button:focus-visible,.choice:focus-visible{outline:3px solid #bb8792;outline-offset:3px}
+.primary{display:block;margin:26px auto 0;background:#bd8792;color:white;min-width:190px;box-shadow:0 8px 20px #bd879233}.primary:hover{transform:translateY(-2px);background:#a96f7c}
+.secondary{background:#f3e5e3;color:#815e66}
+.small{font:12px system-ui,sans-serif;color:#9b898e;text-align:center;margin-top:18px}
+.progress-wrap{height:5px;background:#f0e4df;border-radius:9px;margin:4px 0 28px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#d7a5aa,#c6a477);transition:width .25s}
+.topline{display:flex;justify-content:space-between;align-items:center;font:12px system-ui,sans-serif;color:#a18d91;margin-bottom:10px}
+.question{text-align:left;font-size:clamp(23px,5vw,31px);line-height:1.25;margin:12px 0 22px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{background:#fffdfb;border:1px solid var(--line);border-radius:18px;padding:17px 14px;text-align:left;color:var(--ink);min-height:104px;font:14px/1.5 system-ui,sans-serif}
+.choice .emoji{display:block;font-size:25px;margin-bottom:8px}.choice.selected{border:2px solid #c58c98;background:#fbefef;box-shadow:0 5px 16px #bd87921c}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}.nav button{min-width:110px}
+.result-title{font-size:clamp(28px,7vw,42px);text-align:center;margin:14px 0}
+.result-card{background:#fffdfb;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;font:14px/1.6 system-ui,sans-serif}
+.result-card strong{color:#8d6670}.result-card p{text-align:left;margin:5px 0;font-size:14px}
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.hidden{display:none!important}
+@media(max-width:440px){.choices{grid-template-columns:1fr}.choice{min-height:76px;display:flex;align-items:center;gap:13px}.choice .emoji{margin:0}.shell{border-radius:22px}}
+</style>
+</head>
+<body>
+<main>
+<section class="shell" id="welcome">
+<div class="kicker">a little daydream, just for two</div>
+<div class="flourish">✧ · ☾ · ✧</div>
+<h1>Our Dream<br>Life</h1>
+<p>Imagine the life you’d love to build together — the little rituals, big adventures, cozy corners, and everything in between.</p>
+<p>Take this quiz separately, then compare your answers and see where your dream worlds meet.</p>
+<button class="primary" id="start">Start daydreaming ✨</button>
+<div class="small">10 questions · no sign-up · your answers stay on this device</div>
+</section>
+
+<section class="shell hidden" id="quiz">
+<div class="topline"><span>OUR DREAM LIFE</span><span id="counter">1 / 10</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="kicker" id="category">THE LITTLE THINGS</div>
+<h2 class="question" id="prompt"></h2>
+<div class="choices" id="choices"></div>
+<div class="nav"><button class="secondary" id="back">← Back</button><button class="primary" id="next" disabled>Next →</button></div>
+</section>
+
+<section class="shell hidden" id="result">
+<div class="kicker">YOUR DREAM-LIFE SNAPSHOT</div>
+<div class="flourish">♡</div>
+<h2 class="result-title">A life made of little moments</h2>
+<p>Here’s the picture your answers paint. Have your partner take the same quiz on their own device, then compare each answer.</p>
+<div id="summary"></div>
+<div class="result-actions">
+<button class="primary" id="share">Share my answers</button>
+<button class="secondary" id="copy">Copy answer summary</button>
+<button class="secondary" id="retake">Retake quiz</button>
+</div>
+<div class="small">This is just a fun conversation starter — there are no right or wrong answers.</div>
+</section>
+</main>
+<script>
+const questions=[
+["HOME & HEART","Your ideal home after a long day feels like…",[
+["🕯️","Warm lights, soft blankets, and a quiet evening"],["🌿","A sunny space filled with plants and open windows"],["🏡","A lively home where friends and family drop by"],["🌊","A peaceful place close to nature"]]],
+["SLOW MORNINGS","It’s a free morning together. What sounds best?",[
+["🥞","Making breakfast slowly, with music playing"],["🚶","A walk and a little café stop"],["📚","Reading or doing our own thing side by side"],["🧺","Getting out early for a mini adventure"]]],
+["ADVENTURES","A free weekend appears. You’d choose…",[
+["⛰️","A scenic trip with views and fresh air"],["🏙️","Exploring a new city and its hidden spots"],["🎡","A fun day packed with activities"],["🏠","Staying in and making the day feel special"]]],
+["SHARED TRADITIONS","Which little tradition would you love to keep?",[
+["🍿","A weekly movie-and-snack night"],["🍳","Cooking one special meal together"],["📸","Taking photos of everyday memories"],["🌅","Watching the sunset whenever we can"]]],
+["FUTURE PLANS","When you imagine the years ahead, what matters most?",[
+["🌱","Growing, learning, and building goals together"],["🫶","Having time for the people we love"],["🗺️","Seeing more of the world together"],["☁️","A calm, balanced life with room to breathe"]]],
+["CELEBRATIONS","Your favourite kind of celebration is…",[
+["🎂","A thoughtful surprise planned just for us"],["🥳","A big, joyful gathering with everyone"],["🍰","A small treat and quality time"],["✨","A spontaneous plan that becomes a memory"]]],
+["EVERYDAY JOY","A perfect ordinary evening includes…",[
+["🍝","Cooking dinner and chatting about the day"],["🎮","Playing games or trying something new"],["🎧","Music, hobbies, and sharing little discoveries"],["🌙","A peaceful walk and a deep conversation"]]],
+["DREAM PROJECT","If you built something together, it might be…",[
+["🌻","A beautiful, welcoming home"],["☕","A little café, studio, or creative space"],["✈️","A collection of travel memories"],["📖","A project that helps or inspires others"]]],
+["COMFORT","When life gets busy, what helps you reset together?",[
+["🧸","A cozy night with no plans"],["🌳","Fresh air and a change of scenery"],["💬","Talking it all out over a favourite meal"],["🧘","Quiet time, then reconnecting when ready"]]],
+["THE BIG PICTURE","What would make you look back and think, ‘We made a lovely life’?",[
+["💛","Feeling understood and supported"],["🌍","Having stories from all the places we explored"],["🏡","Creating a home full of warmth and memories"],["🌟","Trying brave things and growing side by side"]]]
+];
+let answers=Array(questions.length).fill(null), index=0;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){
+ const q=questions[index];$("category").textContent=q[0];$("prompt").textContent=q[1];
+ $("counter").textContent=`${index+1} / ${questions.length}`;$("progress").style.width=`${(index+1)/questions.length*100}%`;
+ $("choices").innerHTML="";
+ q[2].forEach((c,i)=>{const b=document.createElement("button");b.className="choice"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="emoji">${c[0]}</span><span>${c[1]}</span>`;b.onclick=()=>{answers[index]=i;render()};$("choices").appendChild(b)});
+ $("back").disabled=index===0;$("back").style.opacity=index===0?".45":"1";
+ $("next").disabled=answers[index]===null;$("next").textContent=index===questions.length-1?"See my snapshot ✨":"Next →";
+}
+function answerText(){return questions.map((q,i)=>`${i+1}. ${q[1]}\n${q[2][answers[i]][0]} ${q[2][answers[i]][1]}`).join("\n\n")}
+function finish(){
+ $("summary").innerHTML="";
+ questions.forEach((q,i)=>{const d=document.createElement("div");d.className="result-card";const strong=document.createElement("strong");strong.textContent=`${i+1}. ${q[0]}`;const p=document.createElement("p");p.textContent=q[2][answers[i]][0]+" "+q[2][answers[i]][1];d.append(strong,p);$("summary").appendChild(d)});
+ show("result");
+}
+$("start").onclick=()=>{show("quiz");render()};
+$("back").onclick=()=>{if(index>0){index--;render()}};
+$("next").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render()}else finish()};
+$("retake").onclick=()=>{answers=Array(questions.length).fill(null);index=0;show("quiz");render()};
+$("copy").onclick=async()=>{const text="Our Dream Life — my answers\n\n"+answerText();try{await navigator.clipboard.writeText(text);$("copy").textContent="Copied! ✓"}catch(e){window.prompt("Copy your answers:",text)}};
+$("share").onclick=async()=>{const text="I took the Our Dream Life quiz ✨ Here are my answers — take the same quiz and compare with me!\n\n"+answerText();if(navigator.share){try{await navigator.share({title:"Our Dream Life",text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);$("share").textContent="Answers copied! ✓"}catch(e){window.prompt("Copy and share your answers:",text)}}};
+</script>
+</body>
+</html>
